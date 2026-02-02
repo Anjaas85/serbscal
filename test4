@@ -1,0 +1,12 @@
+pocetak
+    i:=12;
+    
+    ako_je i>10 onda:
+pocetak
+	ispisi(i);
+            ispisi("Broj je veci od 10")
+kraj
+inace:
+	        ispisi("Broj nije veci od 10")
+
+kraj.

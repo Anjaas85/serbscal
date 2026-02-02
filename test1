@@ -1,0 +1,7 @@
+pocetak
+ispisi("Vrednost izraza je: ");
+ispisi(3+33 mod 5);
+i:=10;
+ispisi("Neka je i=10, Vrednost izraza 50*i je:");
+ispisi(i*50)
+kraj.

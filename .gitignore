@@ -1,0 +1,6 @@
+*.o
+*.c
+*.ouput
+*.tab.*
+lex.yy*
+izvrsni

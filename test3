@@ -1,0 +1,10 @@
+pocetak
+    i:=14;
+    ako_je i>10 onda:
+        ako_je i>15 onda:
+            ispisi("Broj je veci od 15")
+    	inace:
+        	ispisi("Broj nije veci od 15")
+
+
+kraj.

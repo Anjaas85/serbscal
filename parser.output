@@ -1,0 +1,597 @@
+Grammar
+
+    0 $accept: Program $end
+
+    1 Program: Blok '.'
+
+    2 Blok: pocetak NizNaredbi kraj
+
+    3 NizNaredbi: NizNaredbi ';' Naredba
+    4           | Naredba
+
+    5 Naredba: ispisi '(' string_token ')'
+    6        | ispisi '(' E ')'
+    7        | id dodela E
+    8        | ako_je E onda ':' Naredba inace ':' Naredba
+    9        | ako_je E onda ':' Naredba
+   10        | dok E radi ':' Naredba
+   11        | Blok
+
+   12 E: E '+' E
+   13  | E '*' E
+   14  | E mod_token E
+   15  | E '>' E
+   16  | E '<' E
+   17  | '(' E ')'
+   18  | broj
+   19  | id
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '(' (40) 5 6 17
+    ')' (41) 5 6 17
+    '*' (42) 13
+    '+' (43) 12
+    '.' (46) 1
+    ':' (58) 8 9 10
+    ';' (59) 3
+    '<' (60) 16
+    '>' (62) 15
+    error (256)
+    ispisi (258) 5 6
+    pocetak (259) 2
+    kraj (260) 2
+    mod_token (261) 14
+    dodela (262) 7
+    ako_je (263) 8 9
+    onda (264) 8 9
+    inace (265) 8
+    dok (266) 10
+    radi (267) 10
+    string_token <s> (268) 5
+    id <s> (269) 7 19
+    broj <b> (270) 18
+
+
+Nonterminals, with rules where they appear
+
+    $accept (25)
+        on left: 0
+    Program (26)
+        on left: 1
+        on right: 0
+    Blok <n> (27)
+        on left: 2
+        on right: 1 11
+    NizNaredbi <v> (28)
+        on left: 3 4
+        on right: 2 3
+    Naredba <n> (29)
+        on left: 5 6 7 8 9 10 11
+        on right: 3 4 8 9 10
+    E <i> (30)
+        on left: 12 13 14 15 16 17 18 19
+        on right: 6 7 8 9 10 12 13 14 15 16 17
+
+
+State 0
+
+    0 $accept: • Program $end
+
+    pocetak  shift, and go to state 1
+
+    Program  go to state 2
+    Blok     go to state 3
+
+
+State 1
+
+    2 Blok: pocetak • NizNaredbi kraj
+
+    ispisi   shift, and go to state 4
+    pocetak  shift, and go to state 1
+    ako_je   shift, and go to state 5
+    dok      shift, and go to state 6
+    id       shift, and go to state 7
+
+    Blok        go to state 8
+    NizNaredbi  go to state 9
+    Naredba     go to state 10
+
+
+State 2
+
+    0 $accept: Program • $end
+
+    $end  shift, and go to state 11
+
+
+State 3
+
+    1 Program: Blok • '.'
+
+    '.'  shift, and go to state 12
+
+
+State 4
+
+    5 Naredba: ispisi • '(' string_token ')'
+    6        | ispisi • '(' E ')'
+
+    '('  shift, and go to state 13
+
+
+State 5
+
+    8 Naredba: ako_je • E onda ':' Naredba inace ':' Naredba
+    9        | ako_je • E onda ':' Naredba
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 17
+
+
+State 6
+
+   10 Naredba: dok • E radi ':' Naredba
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 18
+
+
+State 7
+
+    7 Naredba: id • dodela E
+
+    dodela  shift, and go to state 19
+
+
+State 8
+
+   11 Naredba: Blok •
+
+    $default  reduce using rule 11 (Naredba)
+
+
+State 9
+
+    2 Blok: pocetak NizNaredbi • kraj
+    3 NizNaredbi: NizNaredbi • ';' Naredba
+
+    kraj  shift, and go to state 20
+    ';'   shift, and go to state 21
+
+
+State 10
+
+    4 NizNaredbi: Naredba •
+
+    $default  reduce using rule 4 (NizNaredbi)
+
+
+State 11
+
+    0 $accept: Program $end •
+
+    $default  accept
+
+
+State 12
+
+    1 Program: Blok '.' •
+
+    $default  reduce using rule 1 (Program)
+
+
+State 13
+
+    5 Naredba: ispisi '(' • string_token ')'
+    6        | ispisi '(' • E ')'
+
+    string_token  shift, and go to state 22
+    id            shift, and go to state 14
+    broj          shift, and go to state 15
+    '('           shift, and go to state 16
+
+    E  go to state 23
+
+
+State 14
+
+   19 E: id •
+
+    $default  reduce using rule 19 (E)
+
+
+State 15
+
+   18 E: broj •
+
+    $default  reduce using rule 18 (E)
+
+
+State 16
+
+   17 E: '(' • E ')'
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 24
+
+
+State 17
+
+    8 Naredba: ako_je E • onda ':' Naredba inace ':' Naredba
+    9        | ako_je E • onda ':' Naredba
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    onda       shift, and go to state 26
+    '<'        shift, and go to state 27
+    '>'        shift, and go to state 28
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+
+
+State 18
+
+   10 Naredba: dok E • radi ':' Naredba
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    radi       shift, and go to state 31
+    '<'        shift, and go to state 27
+    '>'        shift, and go to state 28
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+
+
+State 19
+
+    7 Naredba: id dodela • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 32
+
+
+State 20
+
+    2 Blok: pocetak NizNaredbi kraj •
+
+    $default  reduce using rule 2 (Blok)
+
+
+State 21
+
+    3 NizNaredbi: NizNaredbi ';' • Naredba
+
+    ispisi   shift, and go to state 4
+    pocetak  shift, and go to state 1
+    ako_je   shift, and go to state 5
+    dok      shift, and go to state 6
+    id       shift, and go to state 7
+
+    Blok     go to state 8
+    Naredba  go to state 33
+
+
+State 22
+
+    5 Naredba: ispisi '(' string_token • ')'
+
+    ')'  shift, and go to state 34
+
+
+State 23
+
+    6 Naredba: ispisi '(' E • ')'
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    '<'        shift, and go to state 27
+    '>'        shift, and go to state 28
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+    ')'        shift, and go to state 35
+
+
+State 24
+
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+   17  | '(' E • ')'
+
+    mod_token  shift, and go to state 25
+    '<'        shift, and go to state 27
+    '>'        shift, and go to state 28
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+    ')'        shift, and go to state 36
+
+
+State 25
+
+   14 E: E mod_token • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 37
+
+
+State 26
+
+    8 Naredba: ako_je E onda • ':' Naredba inace ':' Naredba
+    9        | ako_je E onda • ':' Naredba
+
+    ':'  shift, and go to state 38
+
+
+State 27
+
+   16 E: E '<' • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 39
+
+
+State 28
+
+   15 E: E '>' • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 40
+
+
+State 29
+
+   12 E: E '+' • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 41
+
+
+State 30
+
+   13 E: E '*' • E
+
+    id    shift, and go to state 14
+    broj  shift, and go to state 15
+    '('   shift, and go to state 16
+
+    E  go to state 42
+
+
+State 31
+
+   10 Naredba: dok E radi • ':' Naredba
+
+    ':'  shift, and go to state 43
+
+
+State 32
+
+    7 Naredba: id dodela E •
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    '<'        shift, and go to state 27
+    '>'        shift, and go to state 28
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+
+    $default  reduce using rule 7 (Naredba)
+
+
+State 33
+
+    3 NizNaredbi: NizNaredbi ';' Naredba •
+
+    $default  reduce using rule 3 (NizNaredbi)
+
+
+State 34
+
+    5 Naredba: ispisi '(' string_token ')' •
+
+    $default  reduce using rule 5 (Naredba)
+
+
+State 35
+
+    6 Naredba: ispisi '(' E ')' •
+
+    $default  reduce using rule 6 (Naredba)
+
+
+State 36
+
+   17 E: '(' E ')' •
+
+    $default  reduce using rule 17 (E)
+
+
+State 37
+
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   14  | E mod_token E •
+   15  | E • '>' E
+   16  | E • '<' E
+
+    $default  reduce using rule 14 (E)
+
+
+State 38
+
+    8 Naredba: ako_je E onda ':' • Naredba inace ':' Naredba
+    9        | ako_je E onda ':' • Naredba
+
+    ispisi   shift, and go to state 4
+    pocetak  shift, and go to state 1
+    ako_je   shift, and go to state 5
+    dok      shift, and go to state 6
+    id       shift, and go to state 7
+
+    Blok     go to state 8
+    Naredba  go to state 44
+
+
+State 39
+
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+   16  | E '<' E •
+
+    mod_token  shift, and go to state 25
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+
+    $default  reduce using rule 16 (E)
+
+
+State 40
+
+   12 E: E • '+' E
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   15  | E '>' E •
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    '+'        shift, and go to state 29
+    '*'        shift, and go to state 30
+
+    $default  reduce using rule 15 (E)
+
+
+State 41
+
+   12 E: E • '+' E
+   12  | E '+' E •
+   13  | E • '*' E
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    mod_token  shift, and go to state 25
+    '*'        shift, and go to state 30
+
+    $default  reduce using rule 12 (E)
+
+
+State 42
+
+   12 E: E • '+' E
+   13  | E • '*' E
+   13  | E '*' E •
+   14  | E • mod_token E
+   15  | E • '>' E
+   16  | E • '<' E
+
+    $default  reduce using rule 13 (E)
+
+
+State 43
+
+   10 Naredba: dok E radi ':' • Naredba
+
+    ispisi   shift, and go to state 4
+    pocetak  shift, and go to state 1
+    ako_je   shift, and go to state 5
+    dok      shift, and go to state 6
+    id       shift, and go to state 7
+
+    Blok     go to state 8
+    Naredba  go to state 45
+
+
+State 44
+
+    8 Naredba: ako_je E onda ':' Naredba • inace ':' Naredba
+    9        | ako_je E onda ':' Naredba •
+
+    inace  shift, and go to state 46
+
+    $default  reduce using rule 9 (Naredba)
+
+
+State 45
+
+   10 Naredba: dok E radi ':' Naredba •
+
+    $default  reduce using rule 10 (Naredba)
+
+
+State 46
+
+    8 Naredba: ako_je E onda ':' Naredba inace • ':' Naredba
+
+    ':'  shift, and go to state 47
+
+
+State 47
+
+    8 Naredba: ako_je E onda ':' Naredba inace ':' • Naredba
+
+    ispisi   shift, and go to state 4
+    pocetak  shift, and go to state 1
+    ako_je   shift, and go to state 5
+    dok      shift, and go to state 6
+    id       shift, and go to state 7
+
+    Blok     go to state 8
+    Naredba  go to state 48
+
+
+State 48
+
+    8 Naredba: ako_je E onda ':' Naredba inace ':' Naredba •
+
+    $default  reduce using rule 8 (Naredba)

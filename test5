@@ -1,0 +1,10 @@
+pocetak
+i:=1;
+
+dok i < 10 radi:
+	pocetak
+		ako_je i mod 2 >0 onda:
+			ispisi(i);
+		i:=i+1
+	kraj
+kraj.
